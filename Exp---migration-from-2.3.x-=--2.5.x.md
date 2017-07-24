@@ -1,7 +1,7 @@
 # Experiment: Migration from 2.3.x to 2.5.x
 yona 의 핵심 Framework Play의 버전을 2.3.x로부터 2.5.x로 업데이트 한다. 그 경과를 로그한다.
 
-### 착수
+### 여정
 - Jul 23 (SUN) 13시, 착수
 - Jul 23 (SUN) 13시, yona-projects Guide 읽기 - README.md
 - Jul 23 (SUN) 14시, sbt 설치 via HomeBrew
@@ -49,7 +49,15 @@ yona 의 핵심 Framework Play의 버전을 2.3.x로부터 2.5.x로 업데이트
   - addSbtPlugin("com.typesafe.sbt" % "sbt-play-ebean" % "1.0.0") 기입. (plugins.sbt)
   - ... .enablePlugins(PlayScala, PlayEbean) 수정. (build.sbt)
   - ebean.default = ["models.*"], ebean.orders = ["models.Order", "models.OrderItem"] 수정. (application.conf.default)
-- Jul 25 (MON) 00시, yona-projects에 mysql 관련 troubleShooting 보고.
-
-
+- Jul 25 (TUE) 00시, yona-projects에 mysql 관련 troubleShooting [보고](https://github.com/yona-projects/yona/issues/246).
+- Jul 25 (TUE) 01시, Unresolved dependency: org.scalaz.stream#scalaz-stream_2.11;0.7a: not found  
+  [정보](https://github.com/mmizutani/sbt-play-gulp/issues/3)를 획득. resolvers += "scalaz-bintray" at "https://dl.bintray.com/scalaz/releases" 추가. (build.sbt)
+- Jul 25 (TUE) 02시, type Page is not a member of package com.avaje.ebean.
+  - [stack overflow](https://stackoverflow.com/questions/31205461/play-framework-ebean-computer-database-java-2-4) 참조하여 수정하기로 결정.
+  - Error가 발생하고 있는 list.scala.html에서 먼저 수정 실험. com.avaje.ebean.page => com.avaje.ebean.PagedList 로 수정. Error로그에 더이상 나타나지 않음을 인지.
+- Jul 25 (TUE) 06시, Project 전체에 걸쳐 com.aveje.ebean.page => com.avaje.ebean.PagedList 로 수정.
+- Jul 25 (TUE) 07시, type Finder is not a member of object play.db.ebean.Model. [이곳](https://stackoverflow.com/a/33593049) 으로부터 영감얻어 play.db.ebean.Model => com.avaje.ebean.Model로 수정.
+- Jul 25 (TUE) 07시, value DEFAULT_MAX_TEXT_LENGTH is not a member of object play.api.mvc.BodyParsers.parse. [여기](https://playframework.com/documentation/2.4.x/api/scala/index.html#play.api.mvc.BodyParsers$parse$)를 참조하여 play.api.mvc.BodyParsers.parse.DefaultMaxTextLength 로 수정.
+- Jul 25 (TUE) 07시, type mismatch; found   : play.api.i18n.Lang, required: play.api.i18n.Messages. @(userLanguage:Lang, ...) => @(userLanguage:Messages, ...) 로 수정
+- Jul 25 (TUE) 08시, cannot find symbol, symbol:   class PagingList, location: package com.avaje.ebean. PagingList => PagedList로 수정. getPagingList() => getPagedList()로 수정.
 
